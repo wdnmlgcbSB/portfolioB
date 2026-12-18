@@ -53,7 +53,6 @@ function displayProducts(products) {
     card.className = 'product-card';
 
     const title = document.createElement('h2');
-    title.className = 'title';
     title.textContent = product.title;
 
     const category = document.createElement('p');
