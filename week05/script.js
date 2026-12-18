@@ -70,12 +70,17 @@ function displayProducts(products) {
 // ── Tasks 3–5 – loadProducts ────────────────────────────────────────────────────
 
 async function loadProducts() {
+  showLoading();
   hideError();
+  refreshButton.disabled = true;
   try {
     const products = await fetchProducts();
     displayProducts(products);
   } catch (error) {
     showError('Unable to load products. Check your connection and click Refresh to try again.');
+  } finally {
+    hideLoading();
+    refreshButton.disabled = false;
   }
 }
 
