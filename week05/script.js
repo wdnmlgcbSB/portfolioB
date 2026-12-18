@@ -45,16 +45,25 @@ async function fetchProducts() {
 // ── Task 2 – displayProducts ────────────────────────────────────────────────────
 
 function displayProducts(products) {
-  // TODO: Render each product as a card inside the #product-list element.
-  //
-  // Steps:
-  //   1. Get the container element: document.getElementById('product-list')
-  //   2. Clear any existing content: container.innerHTML = ''
-  //   3. Loop over the products array using forEach
-  //   4. For each product, create a <div> element and set its className to   
-  //      'product-card'
-  //   5. Add the product's category and title to the card
-  //   6. Append each card to the container
+  const container = document.getElementById('product-list');
+  container.innerHTML = '';
+
+  products.forEach(product => {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+
+    const title = document.createElement('h2');
+    title.className = 'title';
+    title.textContent = product.title;
+
+    const category = document.createElement('p');
+    category.className = 'category';
+    category.textContent = product.category;
+
+    card.appendChild(title);
+    card.appendChild(category);
+    container.appendChild(card);
+  });
 }
 
 
