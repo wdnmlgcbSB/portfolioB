@@ -29,16 +29,16 @@ function hideError() {
 // ── Task 1 – fetchProducts ──────────────────────────────────────────────────────
 
 async function fetchProducts() {
-  // TODO: Fetch products from the dummyjson.com API.
-  // URL: https://dummyjson.com/products
-  //
-  // Your code should:
-  //   1. Call fetch() with the URL above, using await
-  //   2. Check response.ok — fetch() does NOT throw on 404 or 500, only on
-  //      network failures. If response.ok is false, throw a new Error that
-  //      includes response.status in the message
-  //   3. Call .json() on the response to parse the body, using await again and store //      it in a local variable data
-  //   4. Return the resulting array products from the local variable data 
+  const response = await fetch('https://dummyjson.com/products');
+  if (!response.ok) {
+    throw new Error(`Product request failed (HTTP ${response.status})`);
+  }
+
+  const data = await response.json();
+  if (!Array.isArray(data.products)) {
+    throw new Error('Expected a products array');
+  }
+  return data.products;
 }
 
 
