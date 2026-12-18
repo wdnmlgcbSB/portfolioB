@@ -25,7 +25,7 @@ function App() {
         <ProductList products={PRODUCTS} />
 
         <h2>Beauty Products</h2>
-        <ProductList products={beautyProducts} />
+        <ProductList products={beautyProducts} emptyMessage="No beauty products found." />
       </main>
     </div>
   );

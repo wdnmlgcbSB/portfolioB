@@ -48,6 +48,11 @@ main .product-list {
   padding-top: 1rem;
 }
 
+.empty-message {
+  margin: 1rem var(--gutter) 2rem;
+  color: #52596b;
+}
+
 @media (max-width: 720px) {
   .product-stats {
     grid-auto-flow: row;
