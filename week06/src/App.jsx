@@ -13,6 +13,8 @@ const PRODUCTS = [
 ];
 
 function App() {
+  const beautyProducts = PRODUCTS.filter(product => product.category === 'beauty');
+
   return (
     <div className="app">
       <Header title="Product Directory" />
@@ -21,6 +23,9 @@ function App() {
 
         <h2>All Products</h2>
         <ProductList products={PRODUCTS} />
+
+        <h2>Beauty Products</h2>
+        <ProductList products={beautyProducts} />
       </main>
     </div>
   );
