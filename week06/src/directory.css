@@ -1,0 +1,76 @@
+/* Extra layout for the summary and sections. App.css supplies the card grid. */
+main {
+  --gutter: 2rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-bottom: 1rem;
+}
+
+.product-stats {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin: var(--gutter);
+  padding: 1.25rem 0;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0 1.5rem;
+}
+
+.stat + .stat {
+  border-left: 1px solid #e5e7eb;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: #52596b;
+}
+
+main h2 {
+  margin: 0 var(--gutter);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+main .product-list {
+  padding-top: 1rem;
+}
+
+@media (max-width: 720px) {
+  .product-stats {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 1.25rem;
+  }
+
+  .stat {
+    padding: 0 1rem;
+  }
+
+  .stat:nth-child(odd) {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    --gutter: 1rem;
+  }
+
+  .site-header {
+    flex-wrap: wrap;
+    gap: 0.875rem;
+  }
+}
