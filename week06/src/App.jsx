@@ -14,6 +14,7 @@ const PRODUCTS = [
 
 function App() {
   const beautyProducts = PRODUCTS.filter(product => product.category === 'beauty');
+  const sortedProducts = PRODUCTS.slice().sort((a, b) => a.title.localeCompare(b.title));
 
   return (
     <div className="app">
@@ -26,6 +27,9 @@ function App() {
 
         <h2>Beauty Products</h2>
         <ProductList products={beautyProducts} emptyMessage="No beauty products found." />
+
+        <h2>Products A–Z</h2>
+        <ProductList products={sortedProducts} />
       </main>
     </div>
   );
