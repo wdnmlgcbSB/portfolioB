@@ -1,5 +1,5 @@
 import Header from './components/Header.jsx';
-import ProductCard from './components/ProductCard.jsx';
+import ProductList from './components/ProductList.jsx';
 
 const PRODUCTS = [
   { id: 1, title: 'Essence Mascara Lash Princess', category: 'beauty', stock: 5, availabilityStatus: 'In Stock' },
@@ -15,7 +15,8 @@ function App() {
     <div className="app">
       <Header title="Product Directory" />
       <main>
-        <ProductCard title="CK One" category="fragrances" stock="5" availabilityStatus="Low Stock" />
+        <h2>All Products</h2>
+        <ProductList products={PRODUCTS} />
       </main>
     </div>
   );
